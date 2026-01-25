@@ -42,6 +42,7 @@ npm install @types/bcryptjs --save-dev
    - **service_role key** (starts with `eyJ...`) - Keep this secret!
 
 ### Step 1.4: Setup Google OAuth
+
 1. Go to [Google Cloud Console](https://console.cloud.google.com)
 2. Create new project or select existing
 3. Enable **Google+ API**:
@@ -50,16 +51,21 @@ npm install @types/bcryptjs --save-dev
    - APIs & Services → Credentials → Create Credentials → OAuth client ID
    - Application type: **Web application**
    - Authorized redirect URIs: `https://your-project-ref.supabase.co/auth/v1/callback`
+     - **How to get this URL**: Use the **Project URL** from Step 1.3 (e.g., `https://xxxxx.supabase.co`) and append `/auth/v1/callback` to it
+     - Example: If your Project URL is `https://abcdefghijklmnop.supabase.co`, the redirect URI is `https://abcdefghijklmnop.supabase.co/auth/v1/callback`
    - Copy **Client ID** and **Client Secret**
 
 ### Step 1.5: Enable Google Auth in Supabase
+
 1. Supabase Dashboard → Authentication → Providers
 2. Find **Google** → Enable
 3. Paste **Client ID** and **Client Secret**
 4. Click **Save**
 
 ### Step 1.6: Create Environment File
+
 Create `.env.local` in project root:
+
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key_here
@@ -74,12 +80,14 @@ HUGGINGFACE_API_KEY=your_hf_token_here
 ```
 
 ### Step 1.7: Setup Database Schema
+
 1. Supabase Dashboard → SQL Editor → New Query
 2. Copy entire content from `database-schema.sql`
 3. Click **Run** (or press Ctrl+Enter)
 4. Verify tables created: Database → Tables (should see: users, chatrooms, messages, private_chat_sessions, ai_references)
 
 ### Step 1.8: Enable Realtime
+
 1. Supabase Dashboard → Database → Replication
 2. Find **messages** table
 3. Toggle **Enable Realtime** ON
@@ -90,7 +98,9 @@ HUGGINGFACE_API_KEY=your_hf_token_here
 ## 🔐 Phase 2: Authentication Setup
 
 ### Step 2.1: Create Supabase Client Utilities
+
 Create `lib/supabase/client.ts`:
+
 ```typescript
 import { createBrowserClient } from '@supabase/ssr'
 
@@ -103,6 +113,7 @@ export function createClient() {
 ```
 
 Create `lib/supabase/server.ts`:
+
 ```typescript
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
@@ -134,7 +145,9 @@ export async function createClient() {
 ```
 
 ### Step 2.2: Create Auth Helper Functions
+
 Create `lib/auth.ts`:
+
 ```typescript
 import { createClient } from './supabase/server'
 import bcrypt from 'bcryptjs'
@@ -219,7 +232,9 @@ export async function getCurrentUser() {
 ```
 
 ### Step 2.3: Create Sign Up Page
+
 Create `app/(auth)/signup/page.tsx`:
+
 ```typescript
 'use client'
 
@@ -295,7 +310,9 @@ export default function SignUpPage() {
 ```
 
 ### Step 2.4: Create Sign In Page
+
 Create `app/(auth)/signin/page.tsx`:
+
 ```typescript
 'use client'
 
@@ -396,7 +413,9 @@ export default function SignInPage() {
 ```
 
 ### Step 2.5: Create Auth Middleware
+
 Create `middleware.ts` in project root:
+
 ```typescript
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
@@ -452,7 +471,9 @@ export const config = {
 ```
 
 ### Step 2.6: Update Root Layout
+
 Update `app/layout.tsx`:
+
 ```typescript
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -491,7 +512,9 @@ export default function RootLayout({
 ```
 
 ### Step 2.7: Update Home Page
+
 Update `app/page.tsx`:
+
 ```typescript
 import Link from 'next/link'
 
@@ -528,7 +551,9 @@ export default function Home() {
 ## 🏠 Phase 3: Dashboard Layout
 
 ### Step 3.1: Create Dashboard Layout
+
 Create `app/(dashboard)/layout.tsx`:
+
 ```typescript
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
@@ -589,7 +614,9 @@ export default async function DashboardLayout({
 ```
 
 ### Step 3.2: Create Dashboard Home Page
+
 Create `app/(dashboard)/page.tsx`:
+
 ```typescript
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
@@ -652,7 +679,9 @@ export default async function DashboardPage() {
 ## 💬 Phase 4: Real-time Chat Implementation
 
 ### Step 4.1: Create Realtime Utilities
+
 Create `lib/realtime.ts`:
+
 ```typescript
 import { createClient } from './supabase/client'
 import type { RealtimeChannel } from '@supabase/supabase-js'
@@ -713,7 +742,9 @@ export function subscribeToPrivateChat(
 ```
 
 ### Step 4.2: Create Chat Interface Component
+
 Create `components/ChatInterface.tsx`:
+
 ```typescript
 'use client'
 
@@ -863,7 +894,9 @@ export function ChatInterface({ chatroomId, userId }: ChatInterfaceProps) {
 ```
 
 ### Step 4.3: Create Chatroom Page
+
 Create `app/(dashboard)/chatroom/[id]/page.tsx`:
+
 ```typescript
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
@@ -911,7 +944,9 @@ export default async function ChatroomPage({
 ```
 
 ### Step 4.4: Setup React Query Provider
+
 Create `app/providers.tsx`:
+
 ```typescript
 'use client'
 
@@ -930,6 +965,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 ```
 
 Update `app/layout.tsx`:
+
 ```typescript
 import { Providers } from './providers'
 // ... existing imports ...
@@ -959,12 +995,14 @@ export default function RootLayout({
 
 ### Step 5.1: Setup AI Provider (Choose One)
 
-**Option A: Hugging Face**
+#### Option A: Hugging Face
+
 ```bash
 npm install @huggingface/inference
 ```
 
 Create `lib/ai/huggingface.ts`:
+
 ```typescript
 import { HfInference } from '@huggingface/inference'
 
@@ -1001,12 +1039,14 @@ Format as JSON: {"news": [{"title": "", "source": "", "url": ""}], "statistics":
 }
 ```
 
-**Option B: Groq (Faster)**
+#### Option B: Groq (Faster)
+
 ```bash
 npm install groq-sdk
 ```
 
 Create `lib/ai/groq.ts`:
+
 ```typescript
 import Groq from 'groq-sdk'
 
@@ -1032,7 +1072,9 @@ export async function getAIReferences(topic: string) {
 ```
 
 ### Step 5.2: Create AI Context API Route
+
 Create `app/api/ai/context/route.ts`:
+
 ```typescript
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
@@ -1085,7 +1127,9 @@ export async function POST(request: NextRequest) {
 ```
 
 ### Step 5.3: Create AI Sidebar Component
+
 Create `components/AIReferenceSidebar.tsx`:
+
 ```typescript
 'use client'
 
@@ -1181,7 +1225,9 @@ export function AIReferenceSidebar({ chatroomId, topic }: AIReferenceSidebarProp
 ```
 
 ### Step 5.4: Add Sidebar to Chatroom Page
+
 Update `app/(dashboard)/chatroom/[id]/page.tsx`:
+
 ```typescript
 // ... existing imports ...
 import { AIReferenceSidebar } from '@/components/AIReferenceSidebar'
@@ -1224,7 +1270,9 @@ export default async function ChatroomPage({
 ## 👥 Phase 6: Private One-on-One Chat
 
 ### Step 6.1: Create Online Users Component
+
 Create `components/OnlineUsers.tsx`:
+
 ```typescript
 'use client'
 
@@ -1281,7 +1329,9 @@ export function OnlineUsers({ currentUserId }: { currentUserId: string }) {
 ```
 
 ### Step 6.2: Create Private Chat Page
+
 Create `app/(dashboard)/chat/[userId]/page.tsx`:
+
 ```typescript
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
@@ -1357,7 +1407,9 @@ export default async function PrivateChatPage({
 ```
 
 ### Step 6.3: Create Private Chat Interface
+
 Create `components/PrivateChatInterface.tsx`:
+
 ```typescript
 'use client'
 
@@ -1511,7 +1563,9 @@ export function PrivateChatInterface({
 ```
 
 ### Step 6.4: Update Dashboard to Show Online Users
+
 Update `app/(dashboard)/layout.tsx`:
+
 ```typescript
 // ... existing imports ...
 import { OnlineUsers } from '@/components/OnlineUsers'
@@ -1548,7 +1602,9 @@ export default async function DashboardLayout({
 ## 🎛️ Phase 7: Create Chatroom Feature
 
 ### Step 7.1: Create Chatroom Form Page
+
 Create `app/(dashboard)/chatrooms/new/page.tsx`:
+
 ```typescript
 'use client'
 
@@ -1648,7 +1704,9 @@ export default function NewChatroomPage() {
 ## 📊 Phase 8: Update Last Seen Timestamp
 
 ### Step 8.1: Create Last Seen Updater
+
 Create `lib/last-seen.ts`:
+
 ```typescript
 'use client'
 
@@ -1681,7 +1739,9 @@ export function useLastSeen() {
 ```
 
 ### Step 8.2: Add to Dashboard Layout
+
 Update `app/(dashboard)/layout.tsx`:
+
 ```typescript
 'use client' // Add this at top
 
@@ -1704,11 +1764,13 @@ export default function DashboardLayout({
 ## 🚀 Phase 9: Deployment
 
 ### Step 9.1: Prepare for Deployment
+
 1. Ensure all environment variables are set
 2. Test locally: `npm run build`
 3. Fix any build errors
 
 ### Step 9.2: Deploy to Vercel
+
 1. Push code to GitHub
 2. Go to [vercel.com](https://vercel.com)
 3. Import your GitHub repository
@@ -1720,6 +1782,7 @@ export default function DashboardLayout({
 5. Deploy!
 
 ### Step 9.3: Update Supabase Redirect URLs
+
 1. Supabase Dashboard → Authentication → URL Configuration
 2. Add your Vercel URL to **Site URL** and **Redirect URLs**
 3. Update Google OAuth redirect URI to match Vercel URL
@@ -1742,9 +1805,10 @@ export default function DashboardLayout({
 
 ---
 
-## 🎉 You're Done!
+## 🎉 You're Done
 
 Your Fau Alaap anonymous chat application is now complete with:
+
 - ✅ User authentication (email + Google)
 - ✅ Random username generation
 - ✅ Real-time chatrooms
@@ -1754,6 +1818,7 @@ Your Fau Alaap anonymous chat application is now complete with:
 - ✅ All on free tier!
 
 **Next Steps:**
+
 - Add more features (typing indicators, message reactions, etc.)
 - Customize UI/UX
 - Add error handling and loading states

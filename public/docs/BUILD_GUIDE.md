@@ -8,6 +8,7 @@ Anonymous chat application with AI-powered reference sidebar, chatrooms, and pri
 ## 📦 Recommended Tech Stack (100% Free Tier)
 
 ### **Backend & Database**
+
 - **Next.js API Routes** (built-in, no separate backend needed) ✅ FREE
 - **Supabase** (PostgreSQL database + real-time subscriptions + storage)
   - ✅ FREE tier: 500MB database, 2GB bandwidth, unlimited API requests
@@ -15,20 +16,24 @@ Anonymous chat application with AI-powered reference sidebar, chatrooms, and pri
   - Perfect for instant messaging needs
 
 ### **Authentication**
+
 - **Supabase Auth** (recommended - simpler, free tier)
   - ✅ FREE: Unlimited MAU (Monthly Active Users)
   - Handles Gmail OAuth + email/password
   - Built-in session management
   - Alternative: **NextAuth.js v5** (also free, more control)
 
-### **Real-time Communication** ⚡ CRITICAL
+### **Real-time Communication**⚡ CRITICAL
+
 - **Supabase Realtime** (recommended - free tier, built-in)
+
   - ✅ FREE: Real-time subscriptions included
   - WebSocket-based, instant updates
   - No additional setup needed
   - Alternative: **Socket.io** (also free, more flexible but requires custom server)
 
 ### **AI Reference Sidebar** (Free Options)
+
 - **Hugging Face Inference API** (recommended - free tier)
   - ✅ FREE: 30,000 requests/month
   - Models: `mistralai/Mixtral-8x7B-Instruct-v0.1` or `meta-llama/Llama-2-7b-chat-hf`
@@ -36,6 +41,7 @@ Anonymous chat application with AI-powered reference sidebar, chatrooms, and pri
   - Alternative: **Groq API** (free tier: 14,400 requests/day, very fast)
 
 ### **Additional Tools** (All Free)
+
 - **Zustand** (state management) ✅ FREE
 - **TanStack Query** (server state) ✅ FREE
 - **Zod** (validation) ✅ FREE
