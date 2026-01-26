@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { signUp } from '@/lib/supabase/auth'
+import { signUp } from '@/app/actions/auth'
 
 export default function SignUpPage() {
   const router = useRouter()
@@ -52,18 +52,18 @@ export default function SignUpPage() {
               className="mt-1 block w-full px-3 py-2 border rounded-md"
             />
           </div>
-          {error && <p className="text-red-500 text-sm">{error}</p>}
+          {error && <p className="text-black text-sm">{error}</p>}
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2 px-4 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50"
+            className="w-full py-2 px-4 bg-blue-600 text-black rounded-md hover:bg-blue-700 disabled:opacity-50"
           >
             {loading ? 'Signing up...' : 'Sign Up'}
           </button>
         </form>
         <p className="text-center text-sm">
           Already have an account?{' '}
-          <a href="/signin" className="text-blue-600">Sign In</a>
+          <a href="/signin" className="text-black">Sign In</a>
         </p>
       </div>
     </div>
